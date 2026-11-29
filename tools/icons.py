@@ -80,6 +80,20 @@ def saw():
     return (f'<path d="M23 52 L35 30 V52 L47 30 V52 L59 30 V52 L71 30 V52 L77 41" fill="none" stroke="{INK}" '
             'stroke-width="3.4" stroke-linejoin="miter" stroke-linecap="butt"/>')
 
+def sticks():
+    # two crossed drumsticks, tips as round beads
+    out = ''
+    for a in (-1, 1):
+        x1, y1, x2, y2 = (33, 25, 67, 56) if a < 0 else (67, 25, 33, 56)
+        out += (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{INK}" stroke-width="3.6" stroke-linecap="round"/>'
+                f'<circle cx="{x1}" cy="{y1}" r="4.6" fill="{INK}"/>')
+    return out
+
+def drum():
+    # a side-on drum in the upper half of the sun, with a zig-zag of tension cords
+    return (f'<ellipse cx="50" cy="31" rx="19" ry="6" fill="none" stroke="{INK}" stroke-width="3"/>'
+            f'<path d="M31 31 V50 A19 6 0 0 0 69 50 V31" fill="none" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+
 APPS = {
     'seer':          ('#f2933a', knobs('#7a4a26')),
     'pad-loader':    ('#3b8de0', pads('#ffd93a')),
@@ -90,6 +104,7 @@ APPS = {
     'oto-trio':      ('#15402a', trio()),
     'mks7':          ('#a07cf0', bars()),
     'vx90rx':        ('#d9cfae', saw()),
+    's700rx':        ('#d9cfae', sticks()),
 }
 
 def svg(sun, symbol):
