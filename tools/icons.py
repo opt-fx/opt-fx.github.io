@@ -81,12 +81,11 @@ def saw():
             'stroke-width="3.4" stroke-linejoin="miter" stroke-linecap="butt"/>')
 
 def sticks():
-    # two crossed drumsticks, tips as round beads
+    # two drumsticks side by side, angled in towards each other (not crossed), oval heads pointing down
     out = ''
-    for a in (-1, 1):
-        x1, y1, x2, y2 = (33, 25, 67, 56) if a < 0 else (67, 25, 33, 56)
-        out += (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{INK}" stroke-width="3.6" stroke-linecap="round"/>'
-                f'<circle cx="{x1}" cy="{y1}" r="4.6" fill="{INK}"/>')
+    for x0, x1, rot in ((31, 43, -22), (69, 57, 22)):
+        out += (f'<line x1="{x0}" y1="21" x2="{x1}" y2="46" stroke="{INK}" stroke-width="3.6" stroke-linecap="round"/>'
+                f'<ellipse cx="{x1}" cy="49" rx="4.6" ry="7.2" transform="rotate({rot} {x1} 49)" fill="{INK}"/>')
     return out
 
 def drum():
