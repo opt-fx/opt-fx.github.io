@@ -75,6 +75,11 @@ def bars():
     return ''.join(f'<rect x="{x - 3.6}" y="{y - 8}" width="7.2" height="{50 - y + 8}" rx="1.2" fill="{INK}"/>'
                    for x, y in [(34, 30), (44, 40), (54, 24), (64, 34)])
 
+def saw():
+    # a sawtooth wave, as the VX90's oscillator makes it
+    return (f'<path d="M23 52 L35 30 V52 L47 30 V52 L59 30 V52 L71 30 V52 L77 41" fill="none" stroke="{INK}" '
+            'stroke-width="3.4" stroke-linejoin="miter" stroke-linecap="butt"/>')
+
 APPS = {
     'seer':          ('#f2933a', knobs('#7a4a26')),
     'pad-loader':    ('#3b8de0', pads('#ffd93a')),
@@ -84,6 +89,7 @@ APPS = {
     'biscuit-tin':   ('#ecebe6', tin('#ecebe6')),
     'oto-trio':      ('#15402a', trio()),
     'mks7':          ('#a07cf0', bars()),
+    'vx90rx':        ('#d9cfae', saw()),
 }
 
 def svg(sun, symbol):
