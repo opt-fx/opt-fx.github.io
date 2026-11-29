@@ -80,6 +80,20 @@ def saw():
     return (f'<path d="M23 52 L35 30 V52 L47 30 V52 L59 30 V52 L71 30 V52 L77 41" fill="none" stroke="{INK}" '
             'stroke-width="3.4" stroke-linejoin="miter" stroke-linecap="butt"/>')
 
+def stick(x0, y0, x1, y1, w0=5.6, w1=3.0, hx=3.5, hy=5.4):
+    # a drumstick: tapered shaft from the butt (x0,y0) to the neck (x1,y1), then an oval head pointing the same way
+    dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy); ux, uy = dx / L, dy / L; nx, ny = -uy, ux
+    p = [(x0 + nx * w0 / 2, y0 + ny * w0 / 2), (x1 + nx * w1 / 2, y1 + ny * w1 / 2), (x1 - nx * w1 / 2, y1 - ny * w1 / 2), (x0 - nx * w0 / 2, y0 - ny * w0 / 2)]
+    pts = ' '.join(f'{a:.2f},{b:.2f}' for a, b in p)
+    ang = math.degrees(math.atan2(uy, ux)) - 90
+    cx, cy = x1 + ux * (hy - 0.8), y1 + uy * (hy - 0.8)
+    return (f'<polygon points="{pts}" fill="{INK}"/><circle cx="{x0}" cy="{y0}" r="{w0 / 2}" fill="{INK}"/>'
+            f'<ellipse cx="{cx:.2f}" cy="{cy:.2f}" rx="{hx}" ry="{hy}" transform="rotate({ang:.1f} {cx:.2f} {cy:.2f})" fill="{INK}"/>')
+
+def sticks():
+    # two drumsticks coming in from either side, heads stacked just above the first stripe as if it were the drum skin
+    return stick(26, 27, 43, 34) + stick(76, 42, 57, 48)
+
 APPS = {
     'seer':          ('#f2933a', knobs('#7a4a26')),
     'pad-loader':    ('#3b8de0', pads('#ffd93a')),
@@ -90,6 +104,7 @@ APPS = {
     'oto-trio':      ('#15402a', trio()),
     'mks7':          ('#a07cf0', bars()),
     'vx90rx':        ('#d9cfae', saw()),
+    's700rx':        ('#d9cfae', sticks()),
 }
 
 def svg(sun, symbol):
