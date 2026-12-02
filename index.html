@@ -176,8 +176,8 @@ const APPS = [
     text:'Chord generator, arpeggiator and Euclidean sequencer. Play one key and get a chord, an arpeggio, or interlocking Euclidean rhythms built from the chord, all synced to your sequencer’s clock.',
     needs:'Chrome or Edge · MIDI' },
   { id:'metrx', name:'Metrx', icon:'metrx', gear:'Any synth, sampler or audio interface', installable:true,
-    text:'Scope, spectrum and spectrogram, level meters, stereo view, tuner and signal generator in one window. Listen to any audio input to check a signal, balance a stereo pair or tune an oscillator.',
-    needs:'Any modern browser · audio input' },
+    text:'Scope, spectrum and spectrogram, level and loudness meters, stereo view, tuner, signal generator and MIDI monitor in one window. Check a signal, balance a stereo pair, measure LUFS, tune an oscillator or see what your MIDI gear sends.',
+    needs:'Any modern browser · audio input · Chrome or Edge for MIDI' },
 ];
 
 document.getElementById('apps').innerHTML = APPS.map(a => `
