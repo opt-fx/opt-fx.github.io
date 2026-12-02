@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OPT · browser apps for samplers and synths</title>
-<meta name="description" content="Free browser apps for samplers and synths, old and new: S950rx, S612rx, Rev4 Patch Engine, Pad Loader and QuChord.">
+<meta name="description" content="Free browser apps for samplers and synths, old and new: S950rx, S612rx, Rev4 Patch Engine, Pad Loader, QuChord and Metrx.">
 <meta name="theme-color" content="#16171a">
 <link rel="canonical" href="https://opt-fx.com/">
 <meta property="og:type" content="website">
@@ -175,6 +175,9 @@ const APPS = [
   { id:'quchord', shots:[['A held chord from chord memory','shots/quchord-1.png'], ['Euclidean rhythms built from the chord','shots/quchord-2.png']], name:'QuChord', icon:'quchord', gear:'Any MIDI keyboard', installable:true,
     text:'Chord generator, arpeggiator and Euclidean sequencer. Play one key and get a chord, an arpeggio, or interlocking Euclidean rhythms built from the chord, all synced to your sequencer’s clock.',
     needs:'Chrome or Edge · MIDI' },
+  { id:'metrx', name:'Metrx', icon:'metrx', gear:'Any synth, sampler or audio interface', installable:true,
+    text:'Scope, spectrum and spectrogram, level meters, stereo view, tuner and signal generator in one window. Listen to any audio input to check a signal, balance a stereo pair or tune an oscillator.',
+    needs:'Any modern browser · audio input' },
 ];
 
 document.getElementById('apps').innerHTML = APPS.map(a => `
